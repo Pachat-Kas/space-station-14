@@ -26,9 +26,9 @@ public struct AlertKey
     public bool Equals(AlertKey other)
     {
         // compare only on alert category if we have one
-        if (AlertCategory.HasValue)
+        if (!AlertCategory.HasValue)
         {
-            return other.AlertCategory == AlertCategory;
+            return other.AlertType == AlertType;
         }
 
         return AlertType == other.AlertType && AlertCategory == other.AlertCategory;
